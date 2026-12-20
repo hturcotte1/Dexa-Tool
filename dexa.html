@@ -50,6 +50,9 @@ button{font:inherit;cursor:pointer}
 .infobtn{align-self:flex-start;margin-top:-10px}
 .info{font-size:14px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:4px 14px;margin-top:-8px}
 .info p{margin:10px 0}
+.calc{margin:-8px 0 0;font-size:14px;color:var(--ink)}
+.calc a{color:var(--accent);font-weight:600}
+.calc span{color:var(--muted)}
 .choices.col .choice{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .choice small{font-size:13px;font-weight:400;color:var(--muted)}
 .field{display:flex;flex-direction:column;gap:6px}
@@ -333,7 +336,8 @@ function render(){
       <div class="segs">${['femoral neck','total hip','L1–L4','forearm'].map(s=>`<button type="button" class="seg ${A.site===s?'on':''}" data-site="${s}" aria-pressed="${A.site===s}">${s}</button>`).join('')}</div></div>
       <div class="err" id="err"></div><button class="primary" id="b-next">Continue</button>`;
   } else if (n.kind==='frax'){
-    h += `<div class="row">
+    h += `<p class="calc">Don’t trust the report’s number? <a href="https://www.fraxplus.org/calculation-tool/" target="_blank" rel="noopener">Calculate FRAX yourself ↗</a><br><span>Choose United States, enter the femoral neck BMD or T-score, then enter your result below.</span></p>
+    <div class="row">
       <div class="field"><label for="f-mof">Major osteoporotic fracture (%)</label><input type="number" id="f-mof" step="0.1" inputmode="decimal" value="${A.mof??''}"></div>
       <div class="field"><label for="f-hip">Hip fracture (%)</label><input type="number" id="f-hip" step="0.1" inputmode="decimal" value="${A.hip??''}"></div></div>
       <div class="err" id="err"></div><button class="primary" id="b-next">Continue</button>`;
